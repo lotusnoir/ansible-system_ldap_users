@@ -1,4 +1,10 @@
 ---
+- name: "DEBIAN | Check if sudo is installed"
+  ansible.builtin.stat:
+    path: /usr/bin/sudo
+    get_checksum: false
+  register: __ldap_users_sudo
+
 - name: DEBIAN | Ensure sudo package is installed
   ansible.builtin.package:
     name: sudo
@@ -8,3 +14,4 @@
   retries: 12
   delay: 10
   until: __pkg_result is success
+  when: not __ldap_users_sudo.stat.exists
