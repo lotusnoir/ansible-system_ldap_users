@@ -25,6 +25,7 @@
 
 - name: "Add user access"
   ansible.builtin.include_tasks: add_user.yml
-  with_items:
-    - "{{ auth_users }}"
+  loop: "{{ auth_users | default([]) }}"
+  loop_control:
+    label: "{{ item.name }}"
   when: auth_users is defined
